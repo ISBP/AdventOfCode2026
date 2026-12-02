@@ -30,7 +30,7 @@ public class DayTwo {
                 progress();
             }
         }
-        System.out.println("Day two (1st Star): Total " +  distance);
+        System.out.println("Day two (1st Star) " +  distance);
         partTwo();
     }
 

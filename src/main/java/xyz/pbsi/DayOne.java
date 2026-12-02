@@ -6,28 +6,26 @@ import java.util.HashMap;
 import java.util.Scanner;
 
 public class DayOne {
-    static HashMap<String, Integer> numbersYay = new HashMap<>();
+    static HashMap<String, Integer> numberPopularity = new HashMap<>();
 
     public static void dayOne() throws FileNotFoundException {
         Scanner scanner = new Scanner(new File("inputs/Day1"));
         while (scanner.hasNextLine()) {
             String line = scanner.nextLine();
-            if(numbersYay.containsKey(line))
+            if(numberPopularity.containsKey(line))
             {
-                numbersYay.put(line, numbersYay.get(line) + 1);
+                numberPopularity.put(line, numberPopularity.get(line) + 1);
             }else{
-                numbersYay.put(line, 1);
+                numberPopularity.put(line, 1);
             }
         }
         highestNumber();
         lowestNumber();
-
-
     }
 
     private static void highestNumber()
     {
-        HashMap<String, Integer> copy = numbersYay;
+        HashMap<String, Integer> copy = numberPopularity;
         int finalProduct = 1;
         for (int i = 0; i < 3; i++) {
             String highestValue = "";
@@ -43,12 +41,12 @@ public class DayOne {
             finalProduct = finalProduct * Integer.parseInt(highestValue);
             copy.remove(highestValue);
         }
-        System.out.println("Day one (1st star) final product " + finalProduct);
+        System.out.println("Day one (1st star) " + finalProduct);
 
     }
     private static void lowestNumber()
     {
-        HashMap<String, Integer> copy = numbersYay;
+        HashMap<String, Integer> copy = numberPopularity;
 
         int finalProduct = 1;
         for (int i = 0; i < 3; i++) {
@@ -63,7 +61,7 @@ public class DayOne {
                 }
             }
             finalProduct = finalProduct * Integer.parseInt(lowestValue);
-            numbersYay.remove(lowestValue);
+            numberPopularity.remove(lowestValue);
 
         }
         System.out.println("Day one (2nd star) " + finalProduct);
