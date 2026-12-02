@@ -6,10 +6,10 @@ import java.util.HashMap;
 import java.util.Scanner;
 
 public class DayOne {
+    static HashMap<String, Integer> numbersYay = new HashMap<>();
+
     public static void dayOne() throws FileNotFoundException {
-        int finalProduct = 1;
         Scanner scanner = new Scanner(new File("inputs/Day1"));
-        HashMap<String, Integer> numbersYay = new HashMap<>();
         while (scanner.hasNextLine()) {
             String line = scanner.nextLine();
             if(numbersYay.containsKey(line))
@@ -19,21 +19,54 @@ public class DayOne {
                 numbersYay.put(line, 1);
             }
         }
+        highestNumber();
+        lowestNumber();
+
+
+    }
+
+    private static void highestNumber()
+    {
+        HashMap<String, Integer> copy = numbersYay;
+        int finalProduct = 1;
         for (int i = 0; i < 3; i++) {
             String highestValue = "";
             int highestNumber = 0;
-            for(String s : numbersYay.keySet())
+            for(String s : copy.keySet())
             {
-                if(numbersYay.get(s) > highestNumber)
+                if(copy.get(s) > highestNumber)
                 {
                     highestValue = s;
-                    highestNumber = numbersYay.get(s);
+                    highestNumber = copy.get(s);
                 }
             }
-            System.out.println("Most Common Number: " + highestValue + " Occurrences: " + highestNumber);
             finalProduct = finalProduct * Integer.parseInt(highestValue);
-            numbersYay.remove(highestValue);
+            copy.remove(highestValue);
         }
-        System.out.println("Day one final product " + finalProduct);
+        System.out.println("Day one (1st star) final product " + finalProduct);
+
+    }
+    private static void lowestNumber()
+    {
+        HashMap<String, Integer> copy = numbersYay;
+
+        int finalProduct = 1;
+        for (int i = 0; i < 3; i++) {
+            String lowestValue = "";
+            int number = 10;
+            for(String s : copy.keySet())
+            {
+                if(copy.get(s) < number)
+                {
+                    lowestValue = s;
+                    number = copy.get(s);
+                }
+            }
+            finalProduct = finalProduct * Integer.parseInt(lowestValue);
+            numbersYay.remove(lowestValue);
+
+        }
+        System.out.println("Day one (2nd star) " + finalProduct);
+
     }
 }
