@@ -46,8 +46,8 @@ public class DayTwo {
 
     public static void partTwo()
     {
-        //Distance between each one is 6 and it's always going to lose 1 when switching from a litter
-        //There's only 5 letters, there's no green in the example code.
+        //Distance between each one is six, and it's always going to lose 1 when switching between a letter
+        //There's only five letters, there's no green in the input
         System.out.print("Day two (2nd Star) " );
         System.out.print((input.length * 6) - 5);
     }
